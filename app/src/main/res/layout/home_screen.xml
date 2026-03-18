@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oilamizga xush kelibsiz!"
+            android:textColor="#333333"
+            android:textSize="14sp"
+            android:id="@+id/txt_title"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="20dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Falimy name"
+            android:textColor="#333333"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/txt_title"
+            app:layout_constraintStart_toStartOf="@id/txt_title"
+            android:id="@+id/txt_family_name"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="(ID:123456)"
+            app:layout_constraintTop_toTopOf="@id/txt_family_name"
+            app:layout_constraintBottom_toBottomOf="@id/txt_family_name"
+            app:layout_constraintStart_toEndOf="@id/txt_family_name"
+            android:layout_marginStart="8dp"
+            android:id="@+id/txt_famliy_id"
+            />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_logout"
+            app:layout_constraintTop_toTopOf="@id/txt_family_name"
+            app:layout_constraintBottom_toBottomOf="@id/txt_family_name"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="22dp"
+            android:id="@+id/btn_logout"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mahsulot turi"
+            android:textColor="#333333"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="@id/txt_family_name"
+            app:layout_constraintTop_toBottomOf="@id/txt_family_name"
+            android:layout_marginTop="18dp"
+            android:id="@+id/txt_type_product"
+            />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/recycler_view_product_menu"
+            app:layout_constraintTop_toBottomOf="@id/txt_type_product"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            android:orientation="horizontal"
+            android:layout_marginHorizontal="22dp"
+            android:layout_marginTop="4dp"
+            tools:listitem="@layout/item_card_product"
+            />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bizning harajatlar"
+            android:textColor="#333333"
+            android:id="@+id/txt_des2"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/recycler_view_product_menu"
+            app:layout_constraintStart_toStartOf="@id/txt_family_name"
+            android:layout_marginTop="24dp"
+            />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view_expenses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="22dp"
+            android:layout_marginTop="16dp"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/txt_des2"
+            tools:listitem="@layout/item_product_selected"
+            tools:itemCount="3"/>
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_send"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_margin="20dp"
+            android:id="@+id/btn_send"
+            android:visibility="gone"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+</ScrollView>

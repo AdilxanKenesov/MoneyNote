@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ro`yxatdan o`tish"
+        android:textSize="28sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="#333333"
+        android:textStyle="bold"
+        android:layout_marginTop="15dp"
+        android:id="@+id/txt_title"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kiriting"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_title"
+        android:layout_marginTop="20dp"
+        android:textColor="#2196F3"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        android:layout_marginStart="10dp"
+        android:id="@+id/txt_title2"
+        />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_email"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_name"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="20dp"
+        android:id="@+id/img_email"
+        />
+
+    <TextView
+        android:id="@+id/lbl_email"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Email"
+        android:textSize="10sp"
+        android:layout_marginStart="12dp"
+        android:textColor="#333333"
+        app:layout_constraintBottom_toBottomOf="@id/img_email"
+        app:layout_constraintTop_toTopOf="@id/img_email"
+        app:layout_constraintStart_toEndOf="@id/img_email" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layout_email"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="7dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="#333333"
+        app:hintEnabled="false"
+        app:layout_constraintTop_toBottomOf="@id/lbl_email">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="namuna@gmail.com"
+            android:textColor="#333333"
+            android:textColorHint="#333333"
+            android:inputType="textEmailAddress"
+            android:paddingVertical="16dp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_user"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_title2"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="20dp"
+        android:id="@+id/img_user"
+        />
+
+    <TextView
+        android:id="@+id/lbl_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ismingiz"
+        android:textSize="10sp"
+        android:layout_marginStart="12dp"
+        android:textColor="#333333"
+        app:layout_constraintBottom_toBottomOf="@id/img_user"
+        app:layout_constraintTop_toTopOf="@id/img_user"
+        app:layout_constraintStart_toEndOf="@id/img_user" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layout_name"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="7dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="#333333"
+        app:hintEnabled="false"
+        app:errorEnabled="true"
+        app:layout_constraintTop_toBottomOf="@id/lbl_name">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ismingiz"
+            android:textColorHint="#333333"
+            android:textColor="#333333"
+            android:inputType="text"
+            android:paddingVertical="16dp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_parol"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_email"
+        android:layout_marginTop="26dp"
+        android:layout_marginStart="20dp"
+        android:id="@+id/img_parol"
+        />
+
+    <TextView
+        android:id="@+id/lbl_password"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Parol"
+        android:textColor="#333333"
+        android:textSize="10sp"
+        android:layout_marginStart="12dp"
+        app:layout_constraintTop_toTopOf="@id/img_parol"
+        app:layout_constraintBottom_toBottomOf="@id/img_parol"
+        app:layout_constraintStart_toEndOf="@id/img_parol" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layout_password"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="6dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="#333333"
+        app:hintEnabled="false"
+        app:errorEnabled="true"
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="#2196F3"
+        app:layout_constraintTop_toBottomOf="@id/img_parol">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:textColor="#333333"
+            android:hint="******"
+            android:textColorHint="#333333"
+            android:paddingVertical="16dp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/container_fm_id"
+        android:layout_marginHorizontal="20dp"
+        android:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/layout_password"
+        android:layout_marginTop="16dp"
+        app:layout_constraintStart_toStartOf="@id/layout_password"
+        app:layout_constraintEnd_toEndOf="@id/layout_password"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oila ID"
+            android:textColor="#333333"
+            android:textSize="10sp"
+            android:id="@+id/txt_famliy_id"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_family_id"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="#333333"
+            app:hintEnabled="false"
+            app:errorEnabled="true"
+            app:layout_constraintTop_toBottomOf="@id/txt_famliy_id">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_family_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Oila ID raqami"
+                android:textColorHint="#333333"
+                android:inputType="number"
+                android:textColor="#333333"
+                android:paddingVertical="16dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ImageView
+            android:id="@+id/img_no_selected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_no_selected"
+            app:layout_constraintTop_toBottomOf="@id/layout_family_id"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="5dp"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yangi oila bilan boshlash"
+            app:layout_constraintTop_toTopOf="@id/img_no_selected"
+            app:layout_constraintStart_toEndOf="@id/img_no_selected"
+            android:layout_marginStart="4dp"
+            android:textColor="#717171"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/container_fm_name"
+        android:layout_marginHorizontal="20dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/layout_password"
+        android:layout_marginTop="36dp"
+        app:layout_constraintStart_toStartOf="@id/layout_password"
+        app:layout_constraintEnd_toEndOf="@id/layout_password"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oila nomi"
+            android:textColor="#333333"
+            android:textSize="10sp"
+            android:id="@+id/txt_famliy_name"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toBottomOf="@id/img_selected"
+            android:layout_marginTop="10dp"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_family_name"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="#333333"
+            app:hintEnabled="false"
+            app:errorEnabled="true"
+            app:layout_constraintTop_toBottomOf="@id/txt_famliy_name">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_family_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Oila Nomi"
+                android:textColorHint="#333333"
+                android:inputType="text"
+                android:textColor="#333333"
+                android:paddingVertical="16dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ImageView
+            android:id="@+id/img_selected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_selected"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yangi oila bilan boshlash"
+            app:layout_constraintTop_toTopOf="@id/img_selected"
+            app:layout_constraintStart_toEndOf="@id/img_selected"
+            android:layout_marginStart="4dp"
+            android:textColor="#717171"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginHorizontal="20dp"
+        app:layout_constraintBottom_toTopOf="@id/container_reg"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintTop_toBottomOf="@id/txt_des"
+        android:backgroundTint="#2196F3"
+        app:cornerRadius="50dp"
+        android:text="Ro`yxatdan o`tish"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:layout_marginTop="30dp"
+        android:id="@+id/btn_start"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/container_reg"
+        android:gravity="center"
+        android:layout_marginHorizontal="45dp"
+        android:layout_marginBottom="20sp"
+
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ro`yxatdan o`tganmisiz?"
+            android:textSize="12sp"
+            android:textColor="#333333"
+            android:id="@+id/txt_des"
+            />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kirish"
+            android:layout_marginStart="4dp"
+            android:textColor="#2196F3"
+            android:id="@+id/btn_login"
+            android:textSize="12sp"
+            />
+
+    </LinearLayout>
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

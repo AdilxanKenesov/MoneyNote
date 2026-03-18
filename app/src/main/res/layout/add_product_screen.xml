@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mahsulot qo`shish"
+        android:textColor="#2196F3"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/txt_title"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Orqaga"
+        android:textColor="#FF5722"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="40dp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/btn_back"
+        />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:id="@+id/container_product_name"
+        android:layout_marginTop="12dp"
+        android:layout_marginHorizontal="20dp"
+        app:layout_constraintTop_toBottomOf="@id/txt_title"
+        app:boxBackgroundMode="filled"
+        app:boxBackgroundColor="#e9f5fe"
+        app:boxCornerRadiusTopStart="10dp"
+        app:boxStrokeColor="#333333"
+        app:boxCornerRadiusTopEnd="10dp"
+        app:boxCornerRadiusBottomStart="10dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        app:boxCornerRadiusBottomEnd="10dp">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_product_name"
+            android:layout_width="match_parent"
+            android:textColor="#333333"
+            android:textCursorDrawable="@null"
+            android:textColorHint="#333333"
+            android:layout_height="wrap_content"
+            android:hint="Mahsulot nomi"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mahsulot turi"
+        android:textColor="#2196F3"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/container_product_name"
+        app:layout_constraintStart_toStartOf="@id/txt_title"
+        android:layout_marginTop="25dp"
+        android:id="@+id/txt_title2"
+        />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/container_category"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        app:endIconMode="dropdown_menu"
+        app:boxBackgroundMode="filled"
+        app:boxBackgroundColor="#e9f5fe"
+        app:layout_constraintTop_toBottomOf="@id/txt_title2"
+        app:boxCornerRadiusTopStart="10dp"
+        app:boxCornerRadiusTopEnd="10dp"
+        app:boxCornerRadiusBottomStart="10dp"
+        app:boxStrokeColor="#333333"
+        app:boxCornerRadiusBottomEnd="10dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="0dp"
+        >
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/et_category"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="20dp"
+            android:textColor="#333333"
+            android:textCursorDrawable="@null"
+            android:textColorHint="#333333"
+            android:inputType="none"
+            android:hint="Oziq-ovqat"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/txt_title_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Soni"
+        android:textColor="#2196F3"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_marginTop="25dp"
+        app:layout_constraintTop_toBottomOf="@id/container_category"
+        app:layout_constraintStart_toStartOf="@id/txt_title" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/container_amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        app:boxBackgroundMode="filled"
+        app:boxBackgroundColor="#e9f5fe"
+        app:boxCornerRadiusTopStart="10dp"
+        app:boxCornerRadiusTopEnd="10dp"
+        app:boxCornerRadiusBottomStart="10dp"
+        app:boxCornerRadiusBottomEnd="10dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeColor="#333333"
+        app:boxStrokeWidthFocused="0dp"
+        app:layout_constraintTop_toBottomOf="@id/txt_title_amount">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Mahsulot soni"
+            android:inputType="numberDecimal"
+            android:textCursorDrawable="@null"
+            android:textColorHint="#333333"
+            android:paddingVertical="14dp"
+            android:paddingHorizontal="20dp"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <TextView
+        android:id="@+id/txt_title_additional"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Qo`shimcha"
+        android:textColor="#2196F3"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_marginTop="25dp"
+        app:layout_constraintTop_toBottomOf="@id/container_amount"
+        app:layout_constraintStart_toStartOf="@id/txt_title" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/container_additional"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        app:boxBackgroundMode="filled"
+        app:boxBackgroundColor="#e9f5fe"
+        app:boxCornerRadiusTopStart="10dp"
+        app:boxCornerRadiusTopEnd="10dp"
+        app:boxCornerRadiusBottomStart="10dp"
+        app:boxCornerRadiusBottomEnd="10dp"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeColor="#333333"
+        app:boxStrokeWidthFocused="0dp"
+        app:layout_constraintTop_toBottomOf="@id/txt_title_additional">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_additional"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Qo`shimcha ma`lumotlar"
+            android:inputType="textMultiLine"
+            android:gravity="top|start"
+            android:minLines="5"
+            android:textCursorDrawable="@null"
+            android:textColorHint="#333333"
+            android:paddingVertical="16dp"
+            android:paddingHorizontal="20dp"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_send"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="20dp"
+        android:id="@+id/btn_send"
+        android:visibility="gone"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

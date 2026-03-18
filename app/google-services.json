@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "948226532606",
+    "project_id": "moneynote-9e25c",
+    "storage_bucket": "moneynote-9e25c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:948226532606:android:db40e31e7be26c6d1a71af",
+        "android_client_info": {
+          "package_name": "uz.gita.moneynote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAdRQDQfeXbsm4D5SXuJxa5hJOU29NyvkE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
