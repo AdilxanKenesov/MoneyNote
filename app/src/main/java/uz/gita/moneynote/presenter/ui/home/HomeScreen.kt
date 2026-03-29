@@ -78,8 +78,14 @@ class HomeScreen : Fragment(R.layout.home_screen) {
                 }
 
                 launch {
-                    viewModel.familyInfo.collect { name ->
-                        binding.txtFamilyName.text = name ?: "Yuklanmoqda..."
+                    viewModel.familyInfo.collect { info ->
+                        if (info != null){
+                            binding.txtFamliyId.text = "(ID: ${info.id})"
+                            binding.txtFamilyName.text = info.name
+                        }else {
+                            binding.txtFamilyName.text = "Yuklanmoqda..."
+                            binding.txtFamliyId.text = ""
+                        }
                     }
                 }
 
@@ -94,6 +100,7 @@ class HomeScreen : Fragment(R.layout.home_screen) {
                         Toast.makeText(requireContext(), errorMessage, Toast.LENGTH_SHORT).show()
                     }
                 }
+
             }
         }
     }

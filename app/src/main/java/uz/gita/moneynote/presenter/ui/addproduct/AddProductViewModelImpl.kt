@@ -34,7 +34,7 @@ class AddProductViewModelImpl(private val addProdUseCase: AddProductUseCase, pri
         }
     }
 
-    override fun addProduct(name: String, catId: Int, count: Double, desc: String) {
+    override fun addProduct(name: String, catId: Int, count: Int, desc: String) {
         if (name.isBlank()) {
             _message.value = "Mahsulot nomini kiriting"
             return

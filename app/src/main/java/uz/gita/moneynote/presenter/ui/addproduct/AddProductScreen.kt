@@ -44,12 +44,12 @@ class AddProductScreen : Fragment(R.layout.add_product_screen) {
         binding.etAdditional.addTextChangedListener(watcher)
 
         binding.btnBack.setOnClickListener {
-            findNavController().popBackStack()
+            findNavController().navigate(R.id.homeScreen)
         }
 
         binding.btnSend.setOnClickListener {
             val name = binding.etProductName.text.toString()
-            val count = binding.etAmount.text.toString().toDoubleOrNull() ?: 0.0
+            val count = binding.etAmount.text.toString().toIntOrNull() ?: 0
             val desc = binding.etAdditional.text.toString()
 
             viewModel.addProduct(name, selectedCategoryId, count, desc)

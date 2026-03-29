@@ -6,6 +6,6 @@ import uz.gita.moneynote.data.networking.response.CategoriesResponse
 interface AddProductViewModel {
     val message: StateFlow<String?>
     val categories: StateFlow<List<CategoriesResponse>>
-    fun addProduct(name: String, catId: Int, count: Double, desc: String)
+    fun addProduct(name: String, catId: Int, count: Int, desc: String)
     fun getCategories()
 }

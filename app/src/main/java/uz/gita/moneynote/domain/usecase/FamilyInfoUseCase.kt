@@ -1,6 +1,7 @@
 package uz.gita.moneynote.domain.usecase
 
+import uz.gita.moneynote.data.model.FamilyInfo
+
 interface FamilyInfoUseCase {
-    fun getFamilyId(): String?
-    suspend fun getFamilyName(): Result<String>
+    suspend fun getFamilyName(): Result<FamilyInfo>
 }

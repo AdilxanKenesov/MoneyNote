@@ -13,7 +13,7 @@ object ApiClient {
         .build()
     private val retrofit = Retrofit.Builder()
         .client(okHttpClient)
-        .baseUrl("https://extramundane-arlo-stereospecific.ngrok-free.dev/")
+        .baseUrl("https://pledgeable-marly-hubert.ngrok-free.dev/")
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 

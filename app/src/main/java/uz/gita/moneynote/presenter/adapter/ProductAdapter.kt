@@ -24,41 +24,55 @@ class ProductAdapter : ListAdapter<PorductUIData, ProductAdapter.ViewHolder>(Pro
 
     inner class ViewHolder(private val binding: ItemProductSelectedBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: PorductUIData) {
+            val pos = bindingAdapterPosition
+            if (pos == RecyclerView.NO_POSITION) return // Xavfsizlik uchun
+
             binding.txtProductName.text = item.name
             binding.txtProductWiegth.text = "${item.count} kg"
 
-            val index = bindingAdapterPosition % bgColors.size
+            // Ranglarni hisoblash
+            val index = pos % bgColors.size
             val colorInt = Color.parseColor(strokeColors[index])
             val bgColorInt = Color.parseColor(bgColors[index])
 
-            val bgDrawable = binding.rootLayout.background as? android.graphics.drawable.GradientDrawable
-            bgDrawable?.let {
-                it.setColor(bgColorInt)
-                it.setStroke(4, colorInt)
+            // MUHIM: Background-ni to'g'ri o'zgartirish
+            binding.rootLayout.apply {
+                // Agar selector ishlatgan bo'lsangiz, background-ni yangitdan yarating yoki
+                // shunchaki rangini o'zgartiring
+                val shape = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = 12f // XML-dagi burchak radiusi bilan bir xil qiling
+                    setColor(bgColorInt)
+                    setStroke(4, colorInt)
+                }
+                background = shape
+
+                // Click listener
+                setOnClickListener {
+                    android.util.Log.d("CHECK_CLICK", "Adapter: Item bosildi! ID: ${item.id}, Name: ${item.name}")
+                    onPayClick?.invoke(item)
+                }
             }
 
-            val checkDrawable = binding.viewCheckBox.background as? android.graphics.drawable.GradientDrawable
-            checkDrawable?.setStroke(4, colorInt)
+            // Qolgan Checkbox va Strike-thru kodi...
+            val checkShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 8f
+                setStroke(4, colorInt)
+            }
+            binding.viewCheckBox.background = checkShape
 
+            // IsBought mantiqi (o'zgarishsiz qoladi)
             if (item.isBought) {
-                binding.txtProductName.apply {
-                    paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-                    setTextColor(Color.parseColor("#888888"))
-                }
+                binding.txtProductName.paintFlags = binding.txtProductName.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+                binding.txtProductName.setTextColor(Color.parseColor("#888888"))
                 binding.imgCheckMark.apply {
                     visibility = View.VISIBLE
                     setColorFilter(colorInt)
                 }
             } else {
-                binding.txtProductName.apply {
-                    paintFlags = paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-                    setTextColor(Color.parseColor("#333333"))
-                }
+                binding.txtProductName.paintFlags = binding.txtProductName.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+                binding.txtProductName.setTextColor(Color.parseColor("#333333"))
                 binding.imgCheckMark.visibility = View.GONE
-            }
-
-            binding.rootLayout.setOnClickListener {
-                onPayClick?.invoke(item)
             }
         }
     }

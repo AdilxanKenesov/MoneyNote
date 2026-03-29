@@ -1,6 +1,8 @@
 package uz.gita.moneynote.data.repositoryimpl
 
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.tasks.await
 import uz.gita.moneynote.data.local.LocalStroge
 import uz.gita.moneynote.data.networking.ApiClient
@@ -49,64 +51,92 @@ class AuthRepositoryImpl(private val authApi: AuthApi,private val fireStore: Fir
         }
     }
 
-    override suspend fun register(username: String, password: String, email: String, familyId: String?, familyName: String?): Result<String> {
-        return try {
-            val response = authApi.register(AuthRequest(username = username, password = password))
-            if (!response.isSuccessful){
-                return Result.failure(Exception(response.errorBody()?.string()))
+    override suspend fun register(username: String, password: String, email: String, familyId: String?, familyName: String?): Result<String> = coroutineScope {
+        try {
+            val response = authApi.register(AuthRequest(username, password))
+
+            if (!response.isSuccessful) {
+                return@coroutineScope Result.failure(
+                    Exception(response.errorBody()?.string())
+                )
             }
+
             val userData = mapOf("username" to username)
-            if (familyId != null){
-                val familyDoc = fireStore
-                    .collection("families")
-                    .document(familyId)
-                    .get()
-                    .await()
-                if (!familyDoc.exists()){
-                    return Result.failure(Exception("Family not found"))
+
+            val finalFamilyId = when {
+
+                !familyId.isNullOrBlank() -> {
+                    val doc = fireStore.collection("families")
+                        .document(familyId)
+                        .get()
+                        .await()
+
+                    if (!doc.exists()) {
+                        return@coroutineScope Result.failure(Exception("Family not found"))
+                    }
+
+                    familyId
                 }
+
+                !familyName.isNullOrBlank() -> {
+
+                    var newFamilyId: String
+
+                    do {
+                        newFamilyId = (100000..999999).random().toString()
+                        val checkDoc = fireStore.collection("families")
+                            .document(newFamilyId)
+                            .get()
+                            .await()
+
+                    } while (checkDoc.exists())
+
+                    fireStore.collection("families")
+                        .document(newFamilyId)
+                        .set(mapOf("name" to familyName))
+                        .await()
+
+                    newFamilyId
+                }
+
+                else -> {
+                    return@coroutineScope Result.failure(
+                        Exception("FamilyId yoki FamilyName kerak")
+                    )
+                }
+            }
+
+            val addMember = async {
                 fireStore.collection("families")
-                    .document(familyId)
+                    .document(finalFamilyId)
                     .collection("members")
                     .document(username)
                     .set(userData)
                     .await()
-                LocalStroge.saveUserData(
-                    username = username,
-                    familyId = familyDoc.id,
-                    token = null
-                )
             }
 
-            if (familyName!= null){
-                val family = mapOf("name" to familyName)
-
-                val doc = fireStore
-                    .collection("families")
-                    .add(family)
-                    .await()
-                fireStore.collection("families")
-                    .document(doc.id)
-                    .collection("members")
+            val saveUser = async {
+                fireStore.collection("users")
                     .document(username)
-                    .set(userData)
+                    .set(
+                        mapOf(
+                            "familyId" to finalFamilyId,
+                            "email" to email
+                        )
+                    )
                     .await()
-
-                LocalStroge.saveUserData(
-                    username = username,
-                    familyId = doc.id,
-                    token = null
-                )
             }
-            fireStore.collection("users")
-                .document(username)
-                .set(mapOf("familyId" to familyId, "email" to email))
+
+            addMember.await()
+            saveUser.await()
+
+            LocalStroge.saveUserData(username, finalFamilyId, null)
 
             Result.success("Register Success")
-        }catch (e: Exception){
+
+        } catch (e: Exception) {
             Result.failure(e)
         }
-
     }
 
 }

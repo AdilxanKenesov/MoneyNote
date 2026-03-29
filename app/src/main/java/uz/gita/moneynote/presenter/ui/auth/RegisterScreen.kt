@@ -36,8 +36,14 @@ class RegisterScreen: Fragment(R.layout.register_screen) {
                 val userName = binding.etName.text.toString().trim()
                 val email = binding.etEmail.text.toString().trim()
                 val password = binding.etPassword.text.toString().trim()
-                val familyId = binding.txtFamliyId.text.toString().trim().ifBlank { null }
-                val familyName = binding.txtFamliyName.text.toString().trim().ifBlank { null }
+
+                var familyId: String? = null
+                var familyName: String? = null
+                if (binding.containerFmId.visibility == View.VISIBLE) {
+                    familyId = binding.etFamilyId.text.toString().trim()
+                } else {
+                    familyName = binding.etFamilyName.text.toString().trim()
+                }
 
                 viewModel.register(username = userName, email = email, password = password, familyId = familyId, familyName = familyName)
             }
@@ -66,11 +72,15 @@ class RegisterScreen: Fragment(R.layout.register_screen) {
     private fun showFamilyNameContainer() {
         binding.containerFmId.visibility = View.GONE
         binding.containerFmName.visibility = View.VISIBLE
+        binding.etFamilyId.text?.clear()
+
+
     }
 
     private fun showFamilyIdContainer() {
         binding.containerFmName.visibility = View.GONE
         binding.containerFmId.visibility = View.VISIBLE
+        binding.etFamilyName.text?.clear()
     }
 
     private fun textInputError(): Boolean {

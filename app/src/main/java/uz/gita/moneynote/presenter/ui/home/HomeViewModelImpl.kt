@@ -1,10 +1,12 @@
 package uz.gita.moneynote.presenter.ui.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import uz.gita.moneynote.data.local.LocalStroge
+import uz.gita.moneynote.data.model.FamilyInfo
 import uz.gita.moneynote.data.model.PorductUIData
 import uz.gita.moneynote.data.networking.response.CategoriesResponse
 import uz.gita.moneynote.domain.repository.ExpenseRepository
@@ -23,8 +25,9 @@ class HomeViewModelImpl(
     private val _categories = MutableStateFlow<List<CategoriesResponse>>(emptyList())
     override val categories: StateFlow<List<CategoriesResponse>> = _categories.asStateFlow()
 
-    private val _familyInfo = MutableStateFlow<String?>(null)
-    override val familyInfo: StateFlow<String?> = _familyInfo.asStateFlow()
+    private val _familyInfo = MutableStateFlow<FamilyInfo?>(null)
+    override val familyInfo: StateFlow<FamilyInfo?> = _familyInfo.asStateFlow()
+
 
     private val _error = MutableSharedFlow<String>()
     override val error: SharedFlow<String> = _error.asSharedFlow()
@@ -45,17 +48,22 @@ class HomeViewModelImpl(
 
     override fun loadInitialData() {
         viewModelScope.launch {
-            familyInfoUseCase.getFamilyName().onSuccess { name ->
-                _familyInfo.emit(name)
-            }.onFailure { e ->
-                _error.emit(e.message ?: "Oila nomini yuklashda xato")
-            }
+            familyInfoUseCase.getFamilyName()
+                .onSuccess { _familyInfo.emit(it) }
+                .onFailure { _error.emit(it.message ?: "Xato") }
+        }
 
+        viewModelScope.launch {
             getCategoryUseCase().collect { result ->
                 result.onSuccess { _categories.emit(it) }
             }
+        }
 
-            fetchExpenses()
+        viewModelScope.launch {
+            repo.getExpensesFlow().collect { result ->
+                result.onSuccess { _products.emit(it) }
+                result.onFailure { _error.emit(it.message ?: "Xatolik") }
+            }
         }
     }
 
@@ -71,16 +79,12 @@ class HomeViewModelImpl(
     override fun logout() {
         LocalStroge.clearUserData()
     }
-
     override fun payProduct(productId: String) {
         viewModelScope.launch {
             val product = _products.value.find { it.id == productId } ?: return@launch
-
             val newStatus = !product.isBought
 
-            repo.updateProductStatus(productId, newStatus).onSuccess {
-                fetchExpenses()
-            }.onFailure {
+            repo.updateProductStatus(productId, newStatus).onFailure {
                 _error.emit("Holatni yangilashda xatolik")
             }
         }

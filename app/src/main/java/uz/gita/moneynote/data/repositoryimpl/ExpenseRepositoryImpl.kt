@@ -1,11 +1,13 @@
 package uz.gita.moneynote.data.repositoryimpl
 
+import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import uz.gita.moneynote.data.local.LocalStroge
+import uz.gita.moneynote.data.model.FamilyInfo
 import uz.gita.moneynote.data.model.PorductUIData
 import uz.gita.moneynote.data.networking.ApiClient
 import uz.gita.moneynote.data.networking.api.ExpenseApi
@@ -13,6 +15,7 @@ import uz.gita.moneynote.data.networking.request.ExpenseRequest
 import uz.gita.moneynote.data.networking.response.CategoriesResponse
 import uz.gita.moneynote.domain.repository.ExpenseRepository
 import java.text.SimpleDateFormat
+import java.time.LocalTime
 import java.util.Date
 import java.util.Locale
 
@@ -36,14 +39,25 @@ class ExpenseRepositoryImpl(private val expenseApi: ExpenseApi, private val fire
     }
 
     override suspend fun getCategories(): Result<List<CategoriesResponse>> {
+        val start = System.currentTimeMillis()
+
         return try {
             val response = expenseApi.getCategories()
+
+            val end = System.currentTimeMillis()
+            val duration = end - start
+
+            Log.d("TTT", "Backend response time: ${duration} ms")
+
             if (response.isSuccessful) {
                 Result.success(response.body() ?: emptyList())
             } else {
                 Result.failure(Exception("Xatolik: ${response.code()}"))
             }
         } catch (e: Exception) {
+            val end = System.currentTimeMillis()
+            Log.d("TTT", "Failed after: ${end - start} ms")
+
             Result.failure(e)
         }
     }
@@ -60,7 +74,10 @@ class ExpenseRepositoryImpl(private val expenseApi: ExpenseApi, private val fire
                 return@addSnapshotListener
             }
 
-            val products = snapshot?.toObjects(PorductUIData::class.java) ?: emptyList()
+            val products = snapshot?.documents?.mapNotNull { doc ->
+                doc.toObject(PorductUIData::class.java)?.copy(id = doc.id)
+            } ?: emptyList()
+
             trySend(Result.success(products))
         }
 
@@ -82,7 +99,7 @@ class ExpenseRepositoryImpl(private val expenseApi: ExpenseApi, private val fire
 //        }
 //    }
 
-    override suspend fun addProduct(productName: String, categoryId: Int, count: Double, description: String): Result<String> {
+    override suspend fun addProduct(productName: String, categoryId: Int, count: Int, description: String): Result<String> {
         return try {
             if (username.isEmpty()) return Result.failure(Exception("Username topilmadi"))
 
@@ -174,10 +191,7 @@ class ExpenseRepositoryImpl(private val expenseApi: ExpenseApi, private val fire
     override suspend fun deleteHistory(): Result<String> {
         return clearBoughtProducts()
     }
-
-    override fun getLocalFamilyId(): String? = LocalStroge.familyId
-
-    override suspend fun getRemoteFamilyName(): Result<String> {
+    override suspend fun getRemoteFamilyName(): Result<FamilyInfo> {
         return try {
             val fId = LocalStroge.familyId ?: return Result.failure(Exception("ID topilmadi"))
 
@@ -187,7 +201,8 @@ class ExpenseRepositoryImpl(private val expenseApi: ExpenseApi, private val fire
                 .await()
 
             val name = document.getString("name") ?: "Noma'lum oila"
-            Result.success(name)
+
+            Result.success(FamilyInfo(fId, name))
         } catch (e: Exception) {
             Result.failure(e)
         }
